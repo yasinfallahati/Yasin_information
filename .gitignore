@@ -6,3 +6,5 @@ out/
 .env.local
 
 .freebuff/
+
+*.tsbuildinfo

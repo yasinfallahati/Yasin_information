@@ -149,3 +149,15 @@ The project is configured for static export. Push to GitHub and enable GitHub Pa
 ## License
 
 MIT
+
+## 3D scroll experience
+
+The homepage includes a CSS 3D orbital scene with scroll-linked rotation and
+spring-smoothed mouse parallax, a layered AI/automation/full-stack showcase, and
+illustrated project cards. These use the existing Framer Motion dependency;
+there are no WebGL downloads or external model assets. Persian RTL, English and
+German share the same experience. `prefers-reduced-motion` disables the new
+scroll and pointer transforms while keeping all content visible. Touch devices
+use scrolling without mouse parallax.
+
+Verification: `npm run lint`, `npx tsc --noEmit`, and `npm run build`.

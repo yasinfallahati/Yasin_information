@@ -6,7 +6,7 @@ import { useParams } from "next/navigation";
 import { ArrowRight, ArrowLeft, Sparkles } from "lucide-react";
 import { Locale } from "@/types/project";
 import { isRtl } from "@/lib/i18n";
-import LanguageField from "@/components/icons/LanguageIcons";
+import OrbitalScene from "./OrbitalScene";
 
 const copy: Record<
   Locale,
@@ -69,11 +69,11 @@ export default function Hero() {
         };
 
   return (
-    <section className="relative flex min-h-[100svh] items-end overflow-hidden pb-20 pt-28 sm:items-center sm:pb-28 sm:pt-24">
-      <LanguageField />
+    <section className="portfolio-hero">
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl">
+
+      <div className="hero-layout">
+        <div className="hero-copy">
           <motion.div {...fade(0.05)} className="mb-6 flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/25 bg-accent/5 px-3 py-1 text-xs font-medium text-accent-strong">
               <Sparkles className="h-3 w-3" />
@@ -90,7 +90,7 @@ export default function Hero() {
 
           <motion.h1
             {...fade(0.18)}
-            className="font-display text-4xl font-bold leading-[1.08] tracking-tight text-bright sm:text-5xl lg:text-6xl"
+            className="hero-heading"
           >
             {t.headline}
           </motion.h1>
@@ -112,7 +112,7 @@ export default function Hero() {
           </motion.p>
 
           <motion.div {...fade(0.52)} className="mt-10 flex flex-wrap items-center gap-3">
-            <Link href={`/${locale}/projects`} className="btn-primary">
+            <Link href="#selected-work" className="btn-primary">
               {t.cta}
               {rtl ? <ArrowLeft className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
             </Link>
@@ -121,7 +121,9 @@ export default function Hero() {
             </Link>
           </motion.div>
         </div>
+        <OrbitalScene />
       </div>
+      <div className="hero-bottom" dir="ltr"><span>PORTFOLIO / YASIN FALLAHATI</span><a href="#experience">{locale === "fa" ? "اسکرول کن، کشف کن ↓" : locale === "de" ? "Scrollen & entdecken ↓" : "SCROLL TO EXPLORE ↓"}</a><span>AI · CODE · AUTOMATION</span></div>
 
       <div className="accent-line absolute inset-x-0 bottom-0" />
     </section>

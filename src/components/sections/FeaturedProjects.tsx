@@ -44,7 +44,7 @@ export default function FeaturedProjects() {
   const titles = sectionTitles[locale];
 
   return (
-    <section className="relative overflow-hidden py-24 sm:py-28" ref={ref}>
+    <section id="selected-work" className="relative overflow-hidden py-24 sm:py-28" ref={ref}>
       <Container>
         <SectionTitle title={titles.title} subtitle={titles.subtitle} />
 
@@ -57,6 +57,7 @@ export default function FeaturedProjects() {
               transition={{ duration: 0.5, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
               className="group depth-card relative flex h-full flex-col overflow-hidden rounded-xl border border-line bg-panel p-6 sm:p-7"
             >
+              <div className={`project-art project-art-${i}`} aria-hidden="true"><span className="project-art-number">0{i + 1}</span><div className="project-art-orbit" /><div className="project-art-glyph">{["✳", "⌘", "{ }", "↗"][i]}</div><span className="project-art-caption">{project.technologies.slice(0, 2).join(" / ")}</span></div>
               <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
               <div className="mb-4 flex items-center justify-between gap-3">
