@@ -344,3 +344,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid #5eead4; outline-offs
 @media (max-width: 900px) { .hero-layout { padding: 0 24px; gap: 0; }.orbital-stage { height: 420px; }.orbital-core > span { font-size: 65px; }.orbital-label { font-size: 8px; padding: 12px; }.experience-section { gap: 25px; padding-inline: 24px; }.hero-bottom { inset-inline: 24px; }.hero-bottom > span:last-child { display: none; } }
 @media (max-width: 640px) { .portfolio-hero { padding: 120px 0 80px; }.hero-layout { grid-template-columns: 1fr; }.hero-heading { font-size: 43px; }[dir="rtl"] .hero-heading { font-size: 39px; }.orbital-stage { height: 360px; max-width: 400px; width: 100%; margin: 15px auto 0; }.orbital-core > span { font-size: 74px; }.hero-bottom { font-size: 8px; letter-spacing: .05em; }.experience-section { grid-template-columns: 1fr; padding-block: 80px; gap: 0; }.experience-intro h2 { font-size: 38px; }.stack-perspective { padding-top: 25px; padding-bottom: 70px; }.system-layer { width: 76%; inset-inline-start: 12%; }.system-layer h3 { font-size: 20px; } }
 @media (prefers-reduced-motion: reduce) { .depth-card:hover .project-art-orbit, .depth-card:hover .project-art-glyph { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .orbital-camera, .orbital-system, .system-stack { transform: none !important; }
+}
