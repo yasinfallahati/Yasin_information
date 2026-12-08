@@ -165,7 +165,8 @@ laptop, and desk are original procedural Three.js geometry.
 - Reduced-motion preferences disable decorative motion and unpin the sections.
 - Scenes pause outside the viewport, cap pixel density, and load separately from the page.
 - Devices without WebGL receive a static graphic fallback.
-- Project illustrations are illustrative interfaces, not screenshots of deployed products.
+- Project images come from live site captures (Nabz Farda, Todo Dashboard), NORA/docs/preview.jpg, and Voice Desk/docs/assets/architecture.jpg.
+- The hero uses an original AI-generated realistic fictional character with scroll parallax; the interactive desk remains real-time 3D.
 
 Content remains in `src/data/`; homepage translations and layout are in
 `src/components/experience/StudioHome.tsx`, with scene geometry in `StudioScene.tsx`.

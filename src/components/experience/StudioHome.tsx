@@ -3,6 +3,7 @@
 import { useRef, useState, type CSSProperties } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import Image from "next/image";
 import { useParams } from "next/navigation";
 import {
   motion,
@@ -21,7 +22,7 @@ import {
   Send,
   MousePointer2,
 } from "lucide-react";
-import { getFeaturedProjects } from "@/data/projects";
+import { projects } from "@/data/projects";
 import { skillGroups } from "@/data/skills";
 import type { Locale, Project } from "@/types/project";
 import GithubIcon from "@/components/ui/GithubIcon";
@@ -155,81 +156,11 @@ const copy = {
   },
 };
 
-function ProjectVisual({
-  index,
-  project,
-}: {
-  index: number;
-  project: Project;
-}) {
-  return (
-    <div className={`studio-project-visual visual-${index}`} aria-hidden="true">
-      <div className="mock-browser">
-        <div className="mock-toolbar">
-          <i />
-          <i />
-          <i />
-          <span>{project.name.toLowerCase().replaceAll(" ", "")}.app</span>
-        </div>
-        <div className="mock-content">
-          <div className="mock-sidebar">
-            <Code2 size={26} />
-            <span />
-            <span />
-            <span />
-            <span />
-          </div>
-          <div className="mock-main">
-            <small>
-              {
-                [
-                  "THE DAILY SIGNAL",
-                  "YOUR PRIVATE AI STUDIO",
-                  "YOUR VOICE. YOUR DESKTOP.",
-                  "A NEW CONVERSATION",
-                ][index]
-              }
-            </small>
-            <b>
-              {project.name}
-              <span>.</span>
-            </b>
-            {index === 0 ? (
-              <div className="mock-news">
-                <div />
-                <div />
-                <div />
-              </div>
-            ) : index === 2 ? (
-              <div className="mock-wave">
-                {Array.from({ length: 28 }, (_, i) => (
-                  <i
-                    key={i}
-                    style={{ height: `${18 + Math.sin(i * 1.7) ** 2 * 65}%` }}
-                  />
-                ))}
-              </div>
-            ) : (
-              <div className="mock-chat">
-                <p />
-                <p />
-                <p />
-              </div>
-            )}
-            <div className="mock-input">
-              <span>
-                {index === 2 ? "Listening…" : "What will you build next?"}
-              </span>
-              <ArrowUpRight size={17} />
-            </div>
-          </div>
-        </div>
-      </div>
-      <span className="visual-caption">
-        {project.technologies.slice(0, 3).join(" · ")}
-      </span>
-    </div>
-  );
+function ProjectVisual({ index, project }: { index: number; project: Project }) {
+  return <figure className={`studio-project-visual real-project visual-${index}`}>
+    <Image src={project.image!} alt={`${project.name} — ${project.slug === "voice-desk" ? "project architecture from its repository" : "actual project interface"}`} width={1440} height={960} sizes="(max-width: 760px) 100vw, 55vw" />
+    <figcaption className="visual-caption">{project.slug === "voice-desk" ? "Voice Desk · Architecture / GitHub" : project.name + " · Project preview"}</figcaption>
+  </figure>;
 }
 
 export default function StudioHome() {
@@ -260,7 +191,7 @@ export default function StudioHome() {
   const secondY = useTransform(scrollYProgress, [0.4, 0.75], [65, 0]);
   const sceneScale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
   const workX = useTransform(workProgress, [0, 1], ["0%", "-75%"]);
-  const featured = getFeaturedProjects().slice(0, 4);
+  const featured = projects.filter(p => ["nabz-farda", "nora", "voice-desk", "todo-dashboard"].includes(p.slug));
   const selectedIndex = ["code", "ai", "automation"].indexOf(selected);
   return (
     <div className="studio-home">
@@ -354,10 +285,7 @@ export default function StudioHome() {
               <div className="character-aura" />
               <span className="character-orbit orbit-one" />
               <span className="character-orbit orbit-two" />
-              <StudioScene
-                progress={reduce ? 0 : progress}
-                reduced={!!reduce}
-              />
+              <div className="natural-character"><Image src="/character/developer.png" alt={locale === "fa" ? "کاراکتر فرضی توسعه‌دهنده با لپ‌تاپ" : "Fictional developer character with a laptop"} width={1024} height={1536} priority sizes="(max-width: 760px) 80vw, 450px" /></div>
               <div className="float-tech tech-python">
                 <span>Py</span>
                 <div>

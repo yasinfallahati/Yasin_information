@@ -3,6 +3,7 @@ import { Project } from "@/types/project";
 export const projects: Project[] = [
   {
     slug: "nabz-farda",
+    image: "/projects/nabz-farda.jpg",
     name: "Nabz Farda",
     description: {
       fa: "اخبار شبانهٔ فارسی هوش مصنوعی، تکنولوژی و گیم — سایت استاتیک + انتشار اینستاگرام و تلگرام",
@@ -22,6 +23,7 @@ export const projects: Project[] = [
   },
   {
     slug: "nora",
+    image: "/projects/nora.jpg",
     name: "NORA",
     description: {
       fa: "استودیوی هوش مصنوعی لوکال — چت و تولید تصویر روی سخت‌افزار خودتان (Ollama · ComfyUI)",
@@ -41,6 +43,7 @@ export const projects: Project[] = [
   },
   {
     slug: "voice-desk",
+    image: "/projects/voice-desk.jpg",
     name: "Voice Desk",
     description: {
       fa: "کنترل دسکتاپ لینوکس با صدا از طریق تلگرام — Whisper و Ollama لوکال",
@@ -117,6 +120,7 @@ export const projects: Project[] = [
   },
   {
     slug: "todo-dashboard",
+    image: "/projects/todo.jpg",
     name: "Todo Dashboard",
     description: {
       fa: "داشبورد مدیریت کارهای روزانه",
