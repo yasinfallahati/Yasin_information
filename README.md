@@ -8,6 +8,7 @@ Personal developer portfolio for **Yasin Fallahati** (یاسین فلاحتی) �
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS v4
 - **Animations**: Framer Motion
+- **3D**: Three.js + React Three Fiber
 - **Icons**: Lucide React
 - **Deployment**: GitHub Pages
 
@@ -150,14 +151,24 @@ The project is configured for static export. Push to GitHub and enable GitHub Pa
 
 MIT
 
-## 3D scroll experience
+## Interactive studio design
 
-The homepage includes a CSS 3D orbital scene with scroll-linked rotation and
-spring-smoothed mouse parallax, a layered AI/automation/full-stack showcase, and
-illustrated project cards. These use the existing Framer Motion dependency;
-there are no WebGL downloads or external model assets. Persian RTL, English and
-German share the same experience. `prefers-reduced-motion` disables the new
-scroll and pointer transforms while keeping all content visible. Touch devices
-use scrolling without mouse parallax.
+The homepage is inspired by the character-led introduction, interactive workspace,
+and scroll-driven project presentation in ElMehdiBekkous/MyPortfolio. Its source,
+personal likeness, videos, and project assets are not copied. The character,
+laptop, and desk are original procedural Three.js geometry.
+
+- React Three Fiber renders the developer avatar and selectable workspace.
+- Desktop scrolling transitions the introduction and drives a horizontal project gallery.
+- Mobile uses a normal vertical layout; all project links stay accessible.
+- Workspace buttons provide a keyboard-accessible alternative to picking 3D objects.
+- Reduced-motion preferences disable decorative motion and unpin the sections.
+- Scenes pause outside the viewport, cap pixel density, and load separately from the page.
+- Devices without WebGL receive a static graphic fallback.
+- Project illustrations are illustrative interfaces, not screenshots of deployed products.
+
+Content remains in `src/data/`; homepage translations and layout are in
+`src/components/experience/StudioHome.tsx`, with scene geometry in `StudioScene.tsx`.
+Persian RTL, English, German, project detail pages, and contact links are retained.
 
 Verification: `npm run lint`, `npx tsc --noEmit`, and `npm run build`.

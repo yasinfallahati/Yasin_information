@@ -12,10 +12,28 @@ import LanguageSwitcher from "./LanguageSwitcher";
 const navItems = [
   { id: "home", href: "", fa: "خانه", en: "Home", de: "Startseite" },
   { id: "about", href: "about", fa: "درباره", en: "About", de: "Über mich" },
-  { id: "projects", href: "projects", fa: "پروژه‌ها", en: "Projects", de: "Projekte" },
-  { id: "skills", href: "skills", fa: "مهارت‌ها", en: "Skills", de: "Fähigkeiten" },
+  {
+    id: "projects",
+    href: "projects",
+    fa: "پروژه‌ها",
+    en: "Projects",
+    de: "Projekte",
+  },
+  {
+    id: "skills",
+    href: "skills",
+    fa: "مهارت‌ها",
+    en: "Skills",
+    de: "Fähigkeiten",
+  },
   { id: "journey", href: "journey", fa: "مسیر", en: "Journey", de: "Weg" },
-  { id: "certificates", href: "certificates", fa: "گواهی‌ها", en: "Certificates", de: "Zertifikate" },
+  {
+    id: "certificates",
+    href: "certificates",
+    fa: "گواهی‌ها",
+    en: "Certificates",
+    de: "Zertifikate",
+  },
   { id: "contact", href: "contact", fa: "تماس", en: "Contact", de: "Kontakt" },
 ];
 
@@ -52,9 +70,24 @@ export default function Navbar() {
 
           <div className="hidden items-center gap-0.5 md:flex">
             {navItems.map((item) => {
-              const href = item.href ? `/${locale}/${item.href}` : `/${locale}`;
+              const home =
+                pathname === `/${locale}` || pathname === `/${locale}/`;
+              const anchors: Record<string, string> = {
+                home: "home",
+                about: "workspace",
+                skills: "toolkit",
+                projects: "work",
+                contact: "contact",
+              };
+              const href =
+                home && anchors[item.id]
+                  ? `#${anchors[item.id]}`
+                  : item.href
+                    ? `/${locale}/${item.href}`
+                    : `/${locale}`;
               const isActive =
-                pathname === href || (item.href === "" && pathname === `/${locale}`);
+                pathname === href ||
+                (item.href === "" && pathname === `/${locale}`);
               return (
                 <Link
                   key={item.id}
@@ -88,7 +121,11 @@ export default function Navbar() {
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="Toggle menu"
             >
-              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {mobileOpen ? (
+                <X className="h-5 w-5" />
+              ) : (
+                <Menu className="h-5 w-5" />
+              )}
             </button>
           </div>
         </div>
@@ -106,7 +143,21 @@ export default function Navbar() {
             <div className="mx-auto max-w-6xl px-4 py-3">
               <div className="flex flex-col">
                 {navItems.map((item) => {
-                  const href = item.href ? `/${locale}/${item.href}` : `/${locale}`;
+                  const home =
+                    pathname === `/${locale}` || pathname === `/${locale}/`;
+                  const anchors: Record<string, string> = {
+                    home: "home",
+                    about: "workspace",
+                    skills: "toolkit",
+                    projects: "work",
+                    contact: "contact",
+                  };
+                  const href =
+                    home && anchors[item.id]
+                      ? `#${anchors[item.id]}`
+                      : item.href
+                        ? `/${locale}/${item.href}`
+                        : `/${locale}`;
                   const isActive = pathname === href;
                   return (
                     <Link
@@ -114,7 +165,9 @@ export default function Navbar() {
                       href={href}
                       onClick={() => setMobileOpen(false)}
                       className={`rounded-md px-3 py-2.5 text-sm ${
-                        isActive ? "bg-elevated text-bright" : "text-mute hover:text-soft"
+                        isActive
+                          ? "bg-elevated text-bright"
+                          : "text-mute hover:text-soft"
                       }`}
                     >
                       {item[locale]}
